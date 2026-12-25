@@ -1,0 +1,22 @@
+import{u as L,l as X,e as $}from"./index-T5izUo1I.js";import{S as J,h as K,i as D,F as N,V as v,D as Q,H as Y,j as Z,k as ee,l as te,c as ae,d as ne,m as oe,n as se,I as re,o as ie,p as ce,q as z,r as B}from"./three-Bd9Rp8kc.js";const le=200,F=new v(0,0,1),U=[new se,new B(.5,.5,1,10).rotateX(Math.PI/2),new B(.08,.5,1,10).rotateX(Math.PI/2)];function T(a,i){const l=new DataView(a);let r=0;return Array.from({length:i},()=>Array.from({length:5},()=>{const n=l.getUint32(r,!0);r+=4;const e=new Int16Array(a,r,n*14);return r+=28*n,e}))}function E(a,i,l=i,r=0){const n=a.instanceMatrix.array;for(let e=0,t=0;e<i.length;e+=14,t+=16){const h=Math.abs(i[e+9]-l[e+9])+Math.abs(i[e+10]-l[e+10])>900?0:r;for(let o=0;o<12;o++)n[t+o+Math.floor(o/3)]=X(i[e+o],l[e+o],h)/192;n[t+15]=1}a.instanceMatrix.needsUpdate=!0}function q(a,i,l){const r=new Uint8Array(a.buffer,a.byteOffset,a.byteLength),n=new ae({shininess:32,specular:2238519,side:ne});n.onBeforeCompile=s=>{s.uniforms.uTime=G,s.uniforms.cursor=H,s.vertexShader=`attribute float finish; varying float surface; varying vec3 at; varying vec3 piece;
+`+s.vertexShader.replace("#include <begin_vertex>",`
+      #include <begin_vertex>
+      surface=finish;
+      at=(instanceMatrix*vec4(position,1.)).xyz;
+      piece=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+    `),s.fragmentShader=`uniform float uTime;uniform vec2 cursor;varying float surface; varying vec3 at; varying vec3 piece;
+`+s.fragmentShader.replace("#include <opaque_fragment>",`
+      if(surface==1.){
+        vec2 uv=fract(piece.xy*2.)-.5;
+        float d=length(uv);
+        outgoingLight*=1.+(.15*smoothstep(.27,.16,d)-.19*smoothstep(.23,.35,d))*(1.-smoothstep(.1,.7,length(fwidth(piece.xy))));
+      }
+      if(surface==2.){
+        float ripple=distance(cursor,at.xy);
+        float a=sin(at.y*5.+uTime+sin(at.x*2.))+cos(at.x*3.-uTime)+cos(ripple*3.-uTime*4.)*exp(-ripple*.09)*2.;
+        outgoingLight+=vec3(.001,.012,.019)*a+smoothstep(1.93,2.05,a)*.12;
+      }
+      if(surface==3.)outgoingLight+=vec3(.035,.09,.15)*(.46+.44*sin(dot(at,vec3(1.5,1.2,.26))));
+      if(surface==4.)outgoingLight=diffuseColor.rgb*1.5;
+      #include <opaque_fragment>
+    `)};const e=(U[i]||U[0]).clone(),t=new re(e,n,a.length/14),h=new Float32Array(t.count),o=new D;for(let s=0;s<t.count;s++){const f=s*28+24;t.setColorAt(s,o.setRGB(r[f]/255,r[f+1]/255,r[f+2]/255,ie)),h[s]=r[f+3]}return e.setAttribute("finish",new ce(h,1)),t.castShadow=!l,t.receiveShadow=!0,t.frustumCulled=!1,E(t,a),t}const G={value:0},H={value:new oe};async function he(a){const[i,l]=await Promise.all([L("harbor"),L("motion-v2").then(c=>T(c,le)).catch(()=>null)]),[r]=T(i,1),n=new J,e=new K(25.44,1,40,600);n.background=new D(7916512),n.fog=new N(11526399,222,360),e.up.copy(F);const t=new Q(16774109,2.28);t.position.set(-55,-38,100),t.castShadow=!0,t.shadow.mapSize.set(2048,2048),t.shadow.bias=-18e-5,t.shadow.normalBias=.08,Object.assign(t.shadow.camera,{left:-102,right:102,bottom:-86,top:86,near:1,far:285}),t.shadow.camera.updateProjectionMatrix();function h(){a.shadowMap.enabled=!0,a.shadowMap.type=te,t.shadow.autoUpdate=!1,t.shadow.needsUpdate=!0}h(),n.add(t,new Y(15923199,11521535,1.62)),r.forEach((c,p)=>n.add(q(c,p,!1)));const o=l,s=o?.[0].map((c,p)=>{if(!c.length)return null;const y=q(c,p,!0);return n.add(y),y});await a.compileAsync(n,e);const f=new v,k=new Z,M=new v,V=new ee(F,0),_=[[-50.7,-24,10.54],[52,-30,13],[53,6,26]],j=[...document.querySelectorAll(".spot")];function R(c){const{p,a:y,x:b,y:S,t:A,mobile:m,landmark:C}=c;G.value=A;const w=1-$(5.6,7,p),I=.31+b*.075+Math.sin(.09*A)*.011-w*.44,P=.733+S*.064+w*.59,W=220+w*70-C.w*34;if(e.aspect=y,e.fov=m?32:25.44,e.updateProjectionMatrix(),f.set(b*2-3+C.x*(m?5:1),S*2-4+C.y*(m?4:1)-w*22,0),e.position.set(Math.sin(I)*Math.cos(P),-Math.cos(I)*Math.cos(P),Math.sin(P)).multiplyScalar(W).add(f),e.lookAt(f),e.updateMatrixWorld(),k.setFromCamera({x:b*2,y:-S*2},e),k.ray.intersectPlane(V,M)&&H.value.set(M.x,M.y),o){const u=A*.119/Math.PI*o.length%o.length,d=Math.floor(u);s.forEach((g,x)=>{g&&E(g,o[d][x],o[(d+1)%o.length][x],u-d)})}(m||c.compact)&&j.forEach(u=>{u.style.left="",u.style.top=""}),p>6.4&&p<7.8&&!m&&!c.compact&&j.forEach((u,d)=>{const g=new v(..._[d]).project(e),x=z.clamp((g.x+1)*innerWidth/2,40,innerWidth-40),O=z.clamp((1-g.y)*innerHeight/2,110,innerHeight-125);u.style.left=`${x}px`,u.style.top=`${O}px`}),a.render(n,e)}return{draw:R,resetShadow:h}}export{he as harbor};

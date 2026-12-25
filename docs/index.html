@@ -5,7 +5,7 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; connect-src 'self' https://api.github.com/repos/ChecoPecko/Gamelink/releases/latest; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#030811" />
@@ -46,6 +46,8 @@
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "GameLink",
+        "softwareVersion": "2.1.0",
+        "downloadUrl": "https://github.com/ChecoPecko/Gamelink/releases/download/v2.1.0/GameLink-Setup.exe",
         "url": "https://checopecko.github.io/Gamelink/",
         "operatingSystem": "Windows x64",
         "applicationCategory": "UtilitiesApplication",
@@ -58,15 +60,22 @@
       }
     </script>
     <link rel="icon" href="./GameLink.ico" />
-    <script type="module" crossorigin src="./assets/index-Chd_0fFL.js"></script>
+    <script type="module" crossorigin src="./assets/index-T5izUo1I.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-Bd9Rp8kc.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-RtfaNLsy.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-M2aTkHWE.css">
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="brand" viewBox="0 0 32 32">
         <path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" stroke-width="3" />
         <path fill="currentColor" d="M16 9 23 16 16 23 9 16Z" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 16 16">
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+        />
       </symbol>
       <symbol id="win" viewBox="0 0 20 20">
         <path
@@ -99,8 +108,21 @@
         <a href="#home">Home</a><a href="#features">Features</a><a href="#smart">Smart Mode</a
         ><a href="#dumb">Dumb Mode</a><a href="#gaming">Gaming Mode</a><a href="#faq">FAQ</a>
       </nav>
-      <a class="navcta" href="#download"
-        ><svg><use href="#down" /></svg>Download</a
+      <a
+        class="repo"
+        aria-label="GitHub"
+        href="https://github.com/ChecoPecko/Gamelink"
+        target="_blank"
+        rel="noopener noreferrer"
+        ><svg aria-hidden="true"><use href="#github" /></svg><span>GitHub ↗</span></a
+      >
+      <a
+        class="navcta"
+        data-installer
+        href="https://github.com/ChecoPecko/Gamelink/releases/download/v2.1.0/GameLink-Setup.exe"
+        aria-label="Download for Windows"
+        ><svg aria-hidden="true"><use href="#win" /></svg
+        ><span>Download<span class="platform"> for Windows</span></span></a
       >
       <button id="menu" aria-expanded="false" aria-label="Navigation" aria-controls="nav">
         <span></span><span></span>
@@ -117,7 +139,22 @@
             busy.
           </p>
           <div class="actions">
-            <button class="cta" disabled>Download unavailable</button>
+            <a
+              class="cta"
+              data-installer
+              href="https://github.com/ChecoPecko/Gamelink/releases/download/v2.1.0/GameLink-Setup.exe"
+              ><svg><use href="#win" /></svg>Download for Windows</a
+            >
+            <a
+              class="repo"
+              href="https://github.com/ChecoPecko/Gamelink"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg aria-hidden="true"><use href="#github" /></svg>View on GitHub</a
+            >
+          </div>
+          <small data-info>Version 2.1.0 · 78.05 MB · Windows 11 x64 · Dec 25, 2026</small>
+          <div class="tour-row">
             <button class="action" data-tour>
               <svg><use href="#play" /></svg>See GameLink in action
             </button>
@@ -137,6 +174,13 @@
             <div class="eyebrow"><i></i>Smart Mode</div>
             <h2>Your network.<br />Understood<span>.</span></h2>
             <div id="instruments" aria-label="Flight deck controls"></div>
+            <a
+              class="mode-download"
+              data-installer
+              href="https://github.com/ChecoPecko/Gamelink/releases/download/v2.1.0/GameLink-Setup.exe"
+              ><svg><use href="#win" /></svg>Download for Windows</a
+            >
+            <small data-info>Version 2.1.0 · 78.05 MB · Windows 11 x64 · Dec 25, 2026</small>
           </div>
           <button class="product" data-tour aria-label="Open the Smart Mode walkthrough">
             <img
@@ -210,6 +254,13 @@
             Start a check, read the needle, or tap the radar to see nearby devices. No networking vocabulary
             required.
           </p>
+          <a
+            class="mode-download"
+            data-installer
+            href="https://github.com/ChecoPecko/Gamelink/releases/download/v2.1.0/GameLink-Setup.exe"
+            ><svg><use href="#win" /></svg>Download for Windows</a
+          >
+          <small data-info>Version 2.1.0 · 78.05 MB · Windows 11 x64 · Dec 25, 2026</small>
         </div>
         <div class="landmarks">
           <button class="spot" id="fair" aria-label="Harbor fair: explore the amusement park">
@@ -314,12 +365,56 @@
           >
           <h2>Two worlds.<br />One GameLink<span>.</span></h2>
           <p>Choose a detailed flight deck or a simple console. Both use the same network tests.</p>
-          <button class="cta" disabled>Download unavailable</button>
-          <small>Windows x64 · No verified public installer available</small>
+          <a
+            class="cta"
+            data-installer
+            href="https://github.com/ChecoPecko/Gamelink/releases/download/v2.1.0/GameLink-Setup.exe"
+            ><svg><use href="#win" /></svg>Download for Windows</a
+          >
+          <small data-info>Version 2.1.0 · 78.05 MB · Windows 11 x64 · Dec 25, 2026</small>
+          <a class="history" href="https://github.com/ChecoPecko/Gamelink/releases">View All Releases ↗</a>
+          <details>
+            <summary>Requirements &amp; installation</summary>
+            <p>
+              Tested on Windows 11 x64. Windows 10 support is unconfirmed. Setup uses .NET Framework 4.8. The
+              app includes its runtime and needs an OpenGL 3.3 driver for the animated city.
+            </p>
+            <p>
+              Exit GameLink from the tray before updating. Check the unsigned installer's SHA-256 against a
+              trusted copy, run GameLink-Setup.exe and follow the prompts. Launch it from Start. Keep Windows
+              protections enabled.
+            </p>
+            <code data-sha>509E9370320C3F1A4B055349315D98365408663D8316E59E577AF4C9628B465D</code>
+          </details>
         </div>
         <a href="#home" class="back">Back to orbit ↑</a>
       </section>
     </main>
+    <footer>
+      <div>
+        Designed and developed by
+        <a class="credit" href="https://github.com/ChecoPecko"
+          ><svg aria-hidden="true"><use href="#github" /></svg>ChecoPecko</a
+        >
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/ChecoPecko/Gamelink">GitHub Repository</a>
+        <a href="https://github.com/ChecoPecko">Developer Profile</a>
+        <a href="https://github.com/ChecoPecko/Gamelink/releases/latest">Latest Release</a>
+        <a href="https://github.com/ChecoPecko/Gamelink/releases">Release History</a>
+        <a href="https://github.com/ChecoPecko/Gamelink/issues/new?title=Bug%3A%20">Report a Bug</a>
+        <a href="https://github.com/ChecoPecko/Gamelink/issues/new?title=Feature%20request%3A%20"
+          >Request a Feature</a
+        >
+      </div>
+      <a
+        class="mode-download"
+        data-installer
+        href="https://github.com/ChecoPecko/Gamelink/releases/download/v2.1.0/GameLink-Setup.exe"
+        ><svg><use href="#win" /></svg>Download for Windows</a
+      >
+      <small data-info>Version 2.1.0 · 78.05 MB · Windows 11 x64 · Dec 25, 2026</small>
+    </footer>
     <div class="preferences">
       <button id="motion" aria-label="Pause motion" title="Pause motion">
         <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3" /></svg>

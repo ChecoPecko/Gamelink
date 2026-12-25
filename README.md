@@ -6,7 +6,13 @@ GameLink helps you investigate slow downloads, unstable connections and moments 
 
 [Explore the interactive website](https://checopecko.github.io/Gamelink/)
 
-**Download status:** No public installer has been released here yet. [Check official releases](https://github.com/ChecoPecko/Gamelink/releases).
+**[Download GameLink 2.1.0 for Windows x64](https://github.com/ChecoPecko/Gamelink/releases/download/v2.1.0/GameLink-Setup.exe)** · 78.05 MB · [Latest release](https://github.com/ChecoPecko/Gamelink/releases/latest) · [All releases](https://github.com/ChecoPecko/Gamelink/releases)
+
+The installer is unsigned. Keep Windows protections enabled. Check `Get-FileHash .\GameLink-Setup.exe -Algorithm SHA256` against the expected checksum for 2.1.0:
+
+```text
+509E9370320C3F1A4B055349315D98365408663D8316E59E577AF4C9628B465D
+```
 
 ## Two ways to run the same checks
 

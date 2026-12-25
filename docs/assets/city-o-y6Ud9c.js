@@ -1,0 +1,22 @@
+import{u as I,e as W,l as O}from"./index-6vYoIqEw.js";import{S as X,h as $,i as q,F as J,V as M,D as K,j as N,H as Q,k as Y,l as Z,m as ee,n as L,c as te,d as ae,o as ne,I as oe,p as se,q as re,r as z}from"./three-Bk8R1BXs.js";const ie=200,B=new M(0,0,1),F=[new ne,new z(.5,.5,1,10).rotateX(Math.PI/2),new z(.08,.5,1,10).rotateX(Math.PI/2)];function U(o,r){const c=new DataView(o);let n=0;return Array.from({length:r},()=>Array.from({length:5},()=>{const a=c.getUint32(n,!0);n+=4;const e=new Int16Array(o,n,a*14);return n+=28*a,e}))}function D(o,r,c=r,n=0){const a=o.instanceMatrix.array;for(let e=0,t=0;e<r.length;e+=14,t+=16){const h=Math.abs(r[e+9]-c[e+9])+Math.abs(r[e+10]-c[e+10])>900?0:n;for(let i=0;i<12;i++)a[t+i+Math.floor(i/3)]=O(r[e+i],c[e+i],h)/192;a[t+15]=1}o.instanceMatrix.needsUpdate=!0}function T(o,r,c){const n=new Uint8Array(o.buffer,o.byteOffset,o.byteLength),a=new te({shininess:32,specular:2238519,side:ae});a.onBeforeCompile=s=>{s.uniforms.uTime=E,s.uniforms.cursor=G,s.vertexShader=`attribute float finish; varying float surface; varying vec3 at; varying vec3 piece;
+`+s.vertexShader.replace("#include <begin_vertex>",`
+      #include <begin_vertex>
+      surface=finish;
+      at=(instanceMatrix*vec4(position,1.)).xyz;
+      piece=position*vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+    `),s.fragmentShader=`uniform float uTime;uniform vec2 cursor;varying float surface; varying vec3 at; varying vec3 piece;
+`+s.fragmentShader.replace("#include <opaque_fragment>",`
+      if(surface==1.){
+        vec2 uv=fract(piece.xy*2.)-.5;
+        float d=length(uv);
+        outgoingLight*=1.+(.15*smoothstep(.27,.16,d)-.19*smoothstep(.23,.35,d))*(1.-smoothstep(.1,.7,length(fwidth(piece.xy))));
+      }
+      if(surface==2.){
+        float ripple=distance(cursor,at.xy);
+        float a=sin(at.y*5.+uTime+sin(at.x*2.))+cos(at.x*3.-uTime)+cos(ripple*3.-uTime*4.)*exp(-ripple*.09)*2.;
+        outgoingLight+=vec3(.001,.012,.019)*a+smoothstep(1.93,2.05,a)*.12;
+      }
+      if(surface==3.)outgoingLight+=vec3(.035,.09,.15)*(.46+.44*sin(dot(at,vec3(1.5,1.2,.26))));
+      if(surface==4.)outgoingLight=diffuseColor.rgb*1.5;
+      #include <opaque_fragment>
+    `)};const e=(F[r]||F[0]).clone(),t=new oe(e,a,o.length/14),h=new Float32Array(t.count),i=new q;for(let s=0;s<t.count;s++){const f=s*28+24;t.setColorAt(s,i.setRGB(n[f]/255,n[f+1]/255,n[f+2]/255,se)),h[s]=n[f+3]}return e.setAttribute("finish",new re(h,1)),t.castShadow=!c,t.receiveShadow=!0,t.frustumCulled=!1,D(t,o),t}const E={value:0},G={value:new ee};async function le(o,r){const[c]=U(await I("harbor"),1),n=new X,a=new $(25.44,1,40,600);n.background=new q(7916512),n.fog=new J(11526399,222,360),a.up.copy(B);const e=new K(16774109,2.28);e.position.set(-55,-38,100),e.castShadow=!0,e.shadow.mapSize.set(2048,2048),e.shadow.bias=-18e-5,e.shadow.normalBias=.08,Object.assign(e.shadow.camera,{left:-102,right:102,bottom:-86,top:86,near:1,far:285}),e.shadow.camera.updateProjectionMatrix(),o.shadowMap.enabled=!0,o.shadowMap.type=N,e.shadow.autoUpdate=!1,e.shadow.needsUpdate=!0,n.add(e,new Q(15923199,11521535,1.62)),c.forEach((y,l)=>n.add(T(y,l,!1)));let t,h;I("motion-v2").then(y=>{t=U(y,ie),h=t[0].map((l,p)=>{if(!l.length)return null;const w=T(l,p,!0);return n.add(w),w}),r()}).catch(()=>{t=null,r()});const i=new M,s=new Y,f=new M,H=new Z(B,0),V=[[-50.7,-24,10.54],[52,-30,13],[53,6,26]],k=[...document.querySelectorAll(".spot")];return function(l){const{p,a:w,x:b,y:S,t:A,mobile:d,landmark:C}=l;E.value=A;const x=1-W(5.6,7,p),j=.31+b*.075+Math.sin(.09*A)*.011-x*.44,P=.733+S*.064+x*.59,_=220+x*70-C.w*34;if(a.aspect=w,a.fov=d?32:25.44,a.updateProjectionMatrix(),i.set(b*2-3+C.x*(d?5:1),S*2-4+C.y*(d?4:1)-x*22,0),a.position.set(Math.sin(j)*Math.cos(P),-Math.cos(j)*Math.cos(P),Math.sin(P)).multiplyScalar(_).add(i),a.lookAt(i),a.updateMatrixWorld(),s.setFromCamera({x:b*2,y:-S*2},a),s.ray.intersectPlane(H,f)&&G.value.set(f.x,f.y),t){const u=A*.119/Math.PI*t.length%t.length,m=Math.floor(u);h.forEach((g,v)=>{g&&D(g,t[m][v],t[(m+1)%t.length][v],u-m)})}(d||l.compact)&&k.forEach(u=>{u.style.left="",u.style.top=""}),p>6.4&&p<7.8&&!d&&!l.compact&&k.forEach((u,m)=>{const g=new M(...V[m]).project(a),v=L.clamp((g.x+1)*innerWidth/2,40,innerWidth-40),R=L.clamp((1-g.y)*innerHeight/2,110,innerHeight-125);u.style.left=`${v}px`,u.style.top=`${R}px`}),o.render(n,a)}}export{le as harbor};

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; connect-src 'self'; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#030811" />
+    <meta
+      name="description"
+      content="Explore your network, diagnose connection problems and manage your internet experience with GameLink's Smart Mode, Dumb Mode and Gaming Mode."
+    />
+    <title>GameLink — Understand and Optimize Your Internet Connection</title>
+    <link rel="canonical" href="https://checopecko.github.io/Gamelink/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GameLink" />
+    <meta property="og:url" content="https://checopecko.github.io/Gamelink/" />
+    <meta property="og:title" content="GameLink — Understand and Optimize Your Internet Connection" />
+    <meta
+      property="og:description"
+      content="Diagnose connection problems, explore your network and monitor lag while you play with GameLink for Windows."
+    />
+    <meta property="og:image" content="https://checopecko.github.io/Gamelink/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="GameLink spacecraft above Earth with the headline Take control of your connection."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GameLink — Understand and Optimize Your Internet Connection" />
+    <meta
+      name="twitter:description"
+      content="Explore your network with Smart Mode, Dumb Mode and Gaming Mode on Windows."
+    />
+    <meta name="twitter:image" content="https://checopecko.github.io/Gamelink/preview.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="GameLink spacecraft above Earth with the headline Take control of your connection."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "GameLink",
+        "url": "https://checopecko.github.io/Gamelink/",
+        "operatingSystem": "Windows x64",
+        "applicationCategory": "UtilitiesApplication",
+        "description": "Network diagnostics, connection testing and gaming latency monitoring for Windows.",
+        "image": "https://checopecko.github.io/Gamelink/preview.jpg",
+        "screenshot": [
+          "https://checopecko.github.io/Gamelink/smart.webp",
+          "https://checopecko.github.io/Gamelink/dumb.webp"
+        ]
+      }
+    </script>
+    <link rel="icon" href="./GameLink.ico" />
+    <script type="module" crossorigin src="./assets/index-6vYoIqEw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-Bk8R1BXs.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DD74TnLU.css">
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="brand" viewBox="0 0 32 32">
+        <path d="M16 2 30 16 16 30 2 16Z" fill="none" stroke="currentColor" stroke-width="3" />
+        <path fill="currentColor" d="M16 9 23 16 16 23 9 16Z" />
+      </symbol>
+      <symbol id="win" viewBox="0 0 20 20">
+        <path
+          fill="currentColor"
+          d="M1 1h8.35v8.35H1zm9.65 0H19v8.35h-8.35zM1 10.65h8.35V19H1zm9.65 0H19V19h-8.35z"
+        />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h17m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24">
+        <path d="M12 3v13m-6-6 6 6 6-6M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.7" />
+      </symbol>
+    </svg>
+    <a href="#home" class="skip">Skip to content</a>
+    <div id="environment" aria-hidden="true">
+      <canvas id="world"></canvas>
+      <div id="cityStill"></div>
+      <canvas id="signals"></canvas>
+      <div id="air"></div>
+      <div id="clouds"></div>
+      <div id="shade"></div>
+    </div>
+    <header>
+      <a class="logo" href="#home"
+        ><svg><use href="#brand" /></svg>GameLink</a
+      >
+      <nav id="nav" aria-label="Main">
+        <a href="#home">Home</a><a href="#features">Features</a><a href="#smart">Smart Mode</a
+        ><a href="#dumb">Dumb Mode</a><a href="#gaming">Gaming Mode</a><a href="#faq">FAQ</a>
+      </nav>
+      <a class="navcta" href="#download"
+        ><svg><use href="#down" /></svg>Download</a
+      >
+      <button id="menu" aria-expanded="false" aria-label="Navigation" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+      <div id="progress"></div>
+    </header>
+    <main>
+      <section id="home" class="screen">
+        <div class="lead">
+          <div class="eyebrow"><i></i>Network diagnostics for Windows</div>
+          <h1>Take control of<br />your connection<span>.</span></h1>
+          <p>
+            Find out why your game lags, test your internet speed, and see what changes when your network gets
+            busy.
+          </p>
+          <div class="actions">
+            <button class="cta" disabled>Download unavailable</button>
+            <button class="action" data-tour>
+              <svg><use href="#play" /></svg>See GameLink in action
+            </button>
+          </div>
+        </div>
+        <a class="scroll" href="#smart"><span></span>Explore features</a>
+        <a class="peek" href="#smart">
+          <img src="./smart.webp" alt="" />
+          <span
+            ><small>Explore the app</small>Smart Mode <svg><use href="#arrow" /></svg
+          ></span>
+        </a>
+      </section>
+      <section id="smart">
+        <div class="screen split pin">
+          <div>
+            <div class="eyebrow"><i></i>Smart Mode</div>
+            <h2>Your network.<br />Understood<span>.</span></h2>
+            <div id="instruments" aria-label="Flight deck controls"></div>
+          </div>
+          <button class="product" data-tour aria-label="Open the Smart Mode walkthrough">
+            <img
+              src="./smart.webp"
+              alt="Smart Mode with flight controls, network performance and connection stability"
+            />
+            <span id="focus"></span>
+          </button>
+        </div>
+      </section>
+      <section id="features" class="screen">
+        <div class="read">
+          <div class="eyebrow"><i></i>Inside a connection</div>
+          <h2>Follow a packet<span>.</span></h2>
+          <p>Pick a signal to see what GameLink measures.</p>
+          <div class="choices" id="metrics"></div>
+          <div class="explain" aria-live="polite">
+            <b id="metricName"></b>
+            <p id="metricText"></p>
+          </div>
+          <small>Illustrative routes &amp; readings</small>
+        </div>
+        <div id="nodes"></div>
+      </section>
+      <section id="demo" class="screen split">
+        <div>
+          <div class="eyebrow"><i></i>Internet diagnostics</div>
+          <h2>What happens<br />under load<span>?</span></h2>
+          <p>
+            Watch how quickly data moves in each direction. Compare ping before and during a transfer to see
+            whether replies slow down.
+          </p>
+          <div class="actions">
+            <button class="cta" id="try">
+              Try the Demo <svg><use href="#arrow" /></svg></button
+            ><button class="action" id="report" data-tour="3">View sample report</button>
+          </div>
+        </div>
+        <div id="meter">
+          <div class="row">
+            <strong id="stage" role="status">Ready to test</strong><small>Simulated test</small>
+          </div>
+          <div class="dial">
+            <svg viewBox="0 0 400 234" aria-hidden="true"></svg>
+            <div><strong id="rate">0.0</strong><small>Mbps</small></div>
+          </div>
+          <div class="readouts">
+            <span>Download<b id="dl">— Mbps</b></span
+            ><span>Upload<b id="ul">— Mbps</b></span
+            ><span>Ping<b id="ping">— ms</b></span>
+          </div>
+          <progress value="0" max="1" aria-label="Simulated test progress"></progress>
+          <div class="row"><span id="health">Health: untested</span><small>No network access</small></div>
+        </div>
+      </section>
+      <section id="descent" aria-label="Descent to the harbor">
+        <div class="pin screen">
+          <div class="alt">
+            <span>Orbit</span>
+            <div></div>
+            <span>Harbor</span>
+          </div>
+          <div id="phase">Entering the atmosphere</div>
+        </div>
+      </section>
+      <section id="dumb" class="screen">
+        <div class="citycopy">
+          <div class="eyebrow"><i></i>Dumb Mode</div>
+          <h2>Complicated internet?<br />Let’s make it simple.</h2>
+          <p>
+            Start a check, read the needle, or tap the radar to see nearby devices. No networking vocabulary
+            required.
+          </p>
+        </div>
+        <div class="landmarks">
+          <button class="spot" id="fair" aria-label="Harbor fair: explore the amusement park">
+            <span>Harbor fair</span>
+          </button>
+          <button class="spot" id="port" aria-label="Beacon point: explore the lighthouse">
+            <span>Beacon point</span>
+          </button>
+          <button class="spot" id="high" aria-label="Explore downtown"><span>Downtown</span></button>
+        </div>
+        <button class="console" data-tour="1" aria-label="Explore the Dumb Mode console">
+          <img src="./console.webp" alt="GameLink’s actual Dumb Mode controls" loading="lazy" />
+        </button>
+      </section>
+      <section id="compare" class="screen">
+        <h2>Two ways to take control.</h2>
+        <div class="switch" role="group" aria-label="Choose the surrounding environment">
+          <button aria-pressed="false">Smart Mode</button><button aria-pressed="true">Dumb Mode</button>
+        </div>
+        <button class="pair product" data-tour="1" aria-label="Explore this mode">
+          <img src="./dumb.webp" alt="Dumb Mode dashboard" loading="lazy" />
+          <img src="./smart.webp" alt="Smart Mode dashboard" />
+        </button>
+        <p aria-live="polite" id="compareText">A ping needle, a device radar and a single test button.</p>
+      </section>
+      <section class="screen split" id="gaming">
+        <div>
+          <div class="eyebrow"><i></i>Gaming Mode</div>
+          <h2>Stay focused<br />on the game<span>.</span></h2>
+          <p>
+            Opt in to monitoring when GameLink detects a game. Mark a moment of lag, then compare it with your
+            network timeline after the match.
+          </p>
+          <button role="switch" aria-checked="false" id="game"><i></i>Simulate game detection</button>
+        </div>
+        <div class="chart">
+          <div class="row">
+            <strong id="gameState" aria-live="polite">Waiting for a game</strong><small>Simulation</small>
+          </div>
+          <div class="graph">
+            <div class="row"><span>Round-trip time</span><b id="ms">— ms</b></div>
+            <svg viewBox="0 0 560 180" aria-hidden="true">
+              <path id="area" />
+              <path id="line" />
+              <path id="marker" />
+              <circle id="point" r="5" />
+            </svg>
+            <input
+              type="range"
+              min="0"
+              max="59"
+              value="0"
+              aria-label="Inspect the simulated latency timeline"
+            />
+          </div>
+          <div class="row">
+            <button id="lag" disabled>Mark lag</button><span id="event">One minute of example data</span>
+          </div>
+        </div>
+      </section>
+      <section id="optimize" class="screen split">
+        <button class="product" data-tour="5">
+          <img src="./options.webp" loading="lazy" alt="Open the Quick Optimize walkthrough" />
+        </button>
+        <div>
+          <div class="eyebrow"><i></i>Optimization</div>
+          <h2>Test one change<br />at a time<span>.</span></h2>
+          <p>
+            Quick Optimize compares three one-minute stages: baseline, review and verification. Only a
+            download you explicitly approve can be paused. GameLink requests that it resume afterward.
+          </p>
+          <button class="textlink" data-tour="5">
+            Explore the controls <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
+      <section class="screen split" id="tour">
+        <div>
+          <div class="eyebrow"><i></i>Desktop walkthrough</div>
+          <h2>GameLink<br />in action<span>.</span></h2>
+          <div id="chapters"></div>
+        </div>
+        <div>
+          <button class="product" data-tour="0">
+            <img src="./smart.webp" alt="Enlarge the current step" />
+          </button>
+          <p id="stepText"></p>
+        </div>
+      </section>
+      <section id="faq" class="screen split">
+        <div>
+          <div class="eyebrow"><i></i>FAQ</div>
+          <h2>Good to know<span>.</span></h2>
+          <canvas id="lesson" width="680" height="180" aria-hidden="true"></canvas>
+        </div>
+        <div id="questions"></div>
+      </section>
+      <section id="download" class="screen">
+        <div>
+          <a class="logo" href="#home"
+            ><svg><use href="#brand" /></svg>GameLink</a
+          >
+          <h2>Two worlds.<br />One GameLink<span>.</span></h2>
+          <p>Choose a detailed flight deck or a simple console. Both use the same network tests.</p>
+          <button class="cta" disabled>Download unavailable</button>
+          <small>Windows x64 · No verified public installer available</small>
+        </div>
+        <a href="#home" class="back">Back to orbit ↑</a>
+      </section>
+    </main>
+    <div class="preferences">
+      <button id="motion" aria-label="Pause motion" title="Pause motion">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="3" /></svg>
+      </button>
+      <button
+        id="quality"
+        aria-expanded="false"
+        aria-controls="levels"
+        aria-label="Visual quality"
+        title="Visual quality"
+      >
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M3 7h9m4 0h5M3 17h4m4 0h10M12 4v6h4V4ZM7 14v6h4v-6Z"
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+          />
+        </svg>
+      </button>
+      <div id="levels" hidden>
+        <label
+          >Visual quality<select>
+            <option>Adaptive</option>
+            <option>High</option>
+            <option>Low</option>
+            <option>Static</option>
+          </select></label
+        >
+      </div>
+    </div>
+    <dialog aria-labelledby="tourTitle">
+      <div class="row">
+        <small id="count"></small><button id="close" autofocus aria-label="Close walkthrough">×</button>
+      </div>
+      <img alt="" id="slide" />
+      <div class="row">
+        <h3 id="tourTitle"></h3>
+        <div>
+          <button id="prev" aria-label="Previous step">←</button
+          ><button id="next" aria-label="Next step">→</button>
+        </div>
+      </div>
+      <p id="desc"></p>
+    </dialog>
+  </body>
+</html>

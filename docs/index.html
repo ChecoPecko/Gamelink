@@ -60,9 +60,11 @@
       }
     </script>
     <link rel="icon" href="./GameLink.ico" />
-    <script type="module" crossorigin src="./assets/index-T5izUo1I.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-Bd9Rp8kc.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-M2aTkHWE.css">
+    <link rel="preload" href="./ship.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./explorer.bin" as="fetch" crossorigin fetchpriority="high" />
+    <script type="module" crossorigin src="./assets/index-Bxz8myAY.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-Dk--D2ti.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-S4yRw_pf.css">
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -94,9 +96,12 @@
     <a href="#home" class="skip">Skip to content</a>
     <div id="environment" aria-hidden="true">
       <canvas id="world"></canvas>
+      <img id="shipPreview" src="./ship.webp" alt="" fetchpriority="high" />
       <div id="cityStill"></div>
       <canvas id="signals"></canvas>
       <div id="air"></div>
+      <div id="sunlight"></div>
+      <div id="coast"></div>
       <div id="clouds"></div>
       <div id="shade"></div>
     </div>
@@ -162,7 +167,7 @@
         </div>
         <a class="scroll" href="#smart"><span></span>Explore features</a>
         <a class="peek" href="#smart">
-          <img src="./smart.webp" alt="" />
+          <img src="./smart.webp" alt="" fetchpriority="low" />
           <span
             ><small>Explore the app</small>Smart Mode <svg><use href="#arrow" /></svg
           ></span>

@@ -5,6 +5,7 @@
 /docs/*
 !/docs/.nojekyll
 !/docs/index.html
+!/docs/boarding-v1.js
 !/docs/*.webp
 !/docs/preview.jpg
 !/docs/logo.png

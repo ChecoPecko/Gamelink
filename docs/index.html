@@ -69,9 +69,10 @@
       crossorigin
     />
     <link rel="preload" href="./explorer.bin" as="fetch" crossorigin fetchpriority="high" />
-    <script type="module" crossorigin src="./assets/index-kTmRt7TI.js"></script>
+    <script defer src="./boarding-v1.js"></script>
+    <script type="module" crossorigin src="./assets/index-C41VzDU1.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-xhqC3q4U.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-oebA0rUR.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bo7Ok31G.css">
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -468,6 +469,41 @@
         </div>
       </div>
       <p id="desc"></p>
+    </dialog>
+    <dialog id="departure" aria-label="Loading GameLink">
+      <section class="flight">
+        <div class="orbit-art" aria-hidden="true">
+          <div class="horizon"></div>
+          <div class="moon"></div>
+          <canvas class="starlight"></canvas>
+        </div>
+        <div class="pixel-art" aria-hidden="true">
+          <div class="pixel-sun"></div>
+          <div class="puffs"></div>
+          <canvas class="skyline"></canvas>
+          <canvas class="express" width="176" height="14"></canvas>
+        </div>
+        <div class="shuttle" aria-hidden="true">
+          <div class="engines"></div>
+          <img src="./ship.webp" alt="" />
+          <canvas width="68" height="38"></canvas>
+        </div>
+        <div class="crossing" aria-hidden="true"></div>
+        <div class="readout">
+          <div class="emblem">
+            <svg aria-hidden="true"><use href="#brand" /></svg>GameLink
+          </div>
+          <div class="track" role="progressbar" aria-label="Loading GameLink" aria-valuenow="0">
+            <div class="charge"></div>
+          </div>
+          <div class="telemetry">
+            <span role="status">Initializing GameLink…</span>
+            <b aria-hidden="true">0%</b>
+          </div>
+        </div>
+        <div class="flight-mode" aria-hidden="true"><i></i><span>Smart Mode</span></div>
+        <div class="frequency" aria-hidden="true"></div>
+      </section>
     </dialog>
   </body>
 </html>

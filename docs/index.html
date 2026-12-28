@@ -61,10 +61,17 @@
     </script>
     <link rel="icon" href="./GameLink.ico" />
     <link rel="preload" href="./ship.webp" as="image" fetchpriority="high" />
+    <link
+      rel="preload"
+      href="./assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="preload" href="./explorer.bin" as="fetch" crossorigin fetchpriority="high" />
-    <script type="module" crossorigin src="./assets/index-Dl_r8T6Z.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-Dzcdx9Fh.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BVE5wKs0.css">
+    <script type="module" crossorigin src="./assets/index-kTmRt7TI.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-xhqC3q4U.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-oebA0rUR.css">
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -97,7 +104,7 @@
     <div id="environment" aria-hidden="true">
       <canvas id="world"></canvas>
       <img id="shipPreview" src="./ship.webp" alt="" fetchpriority="high" />
-      <div id="cityStill"></div>
+      <img id="cityStill" alt="" decoding="async" />
       <canvas id="signals"></canvas>
       <canvas id="clouds"></canvas>
       <div id="shade"></div>
